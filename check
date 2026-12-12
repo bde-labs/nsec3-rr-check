@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests
+python3 -B - <<'PY'
+import os
+import sys
+
+for root, dirs, files in os.walk('.', followlinks=False):
+    for name in dirs + files:
+        path = os.path.join(root, name)
+        if os.path.islink(path):
+            sys.exit('symlink: ' + path)
+    if root == '.' and '.git' in dirs:
+        dirs.remove('.git')
+    for name in files:
+        path = os.path.join(root, name)
+        with open(path, 'rb') as stream:
+            data = stream.read()
+        if b'\0' in data:
+            sys.exit('NUL: ' + path)
+        try:
+            data.decode('utf-8')
+        except UnicodeDecodeError:
+            sys.exit('invalid UTF-8: ' + path)
+PY

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsec3-rr-check"
+version = "0.1.0"
+description = "Check a saved NSEC3 RDATA line for field and type findings."
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["nsec3", "dnssec", "dns", "base32hex", "validator", "cli"]
+
+[project.scripts]
+nsec3-rr-check = "nsec3_rr_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/nsec3-rr-check"
+Repository = "https://github.com/bde-labs/nsec3-rr-check"
+Issues = "https://github.com/bde-labs/nsec3-rr-check/issues"
+
+[tool.setuptools]
+packages = ["nsec3_rr_check"]
